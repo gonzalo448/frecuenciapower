@@ -376,6 +376,31 @@ input[type="range"]::-webkit-slider-thumb {
   letter-spacing: 0.08em;
 }
 
+.install { margin-top: 18px; }
+
+.install button {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 12px 16px;
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.install button:hover { border-color: var(--amber); color: var(--amber); }
+
+.install p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
 .history { margin-top: 28px; padding: 0 6px; }
 
 .history h2 {

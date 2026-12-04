@@ -1,0 +1,24 @@
+{
+  "name": "Frecuencia Power",
+  "short_name": "Power 99.7",
+  "description": "Frecuencia Power 99.7. Los clásicos de mi pueblo.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070708",
+  "theme_color": "#070708",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

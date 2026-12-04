@@ -380,6 +380,42 @@ function closeSplash() {
 splash.addEventListener("click", closeSplash);
 setTimeout(closeSplash, 2400);
 
+const installBtn = document.querySelector("#installBtn");
+const installHelp = document.querySelector("#installHelp");
+let deferredInstall = null;
+
+const installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+if (installed) installBtn.hidden = true;
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstall = event;
+  installBtn.hidden = false;
+});
+
+window.addEventListener("appinstalled", () => {
+  installBtn.hidden = true;
+  installHelp.hidden = true;
+});
+
+installBtn.addEventListener("click", async () => {
+  if (deferredInstall) {
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    return;
+  }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  installHelp.hidden = false;
+  installHelp.textContent = ios
+    ? "En iPhone o iPad: tocá Compartir y después «Agregar a inicio»."
+    : "En la computadora o Android: abrí el menú del navegador y elegí «Instalar aplicación» o «Agregar a pantalla principal».";
+});
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
 idleBars();
 refreshStats();
 setInterval(refreshStats, 12000);
